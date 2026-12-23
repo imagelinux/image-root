@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+description="Mount active ImageLinux SquashFS extensions"
+
+depend() {
+    need localmount
+    before sysctl
+}
+
+start() {
+    ebegin "Mounting ImageLinux extensions"
+    /usr/bin/image boot-mount
+    eend $?
+}
