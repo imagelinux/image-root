@@ -1,0 +1,44 @@
+name: Build ImageLinux Root
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine:edge
+    steps:
+      - name: Checkout image-root
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: apk add --no-cache git cargo rust tar zstd coreutils
+
+      - name: Build image-cli and sqpkg
+        run: |
+          mkdir -p bin
+          git clone https://github.com/imagelinux/image-cli.git /tmp/image-cli
+          cargo build --release --manifest-path /tmp/image-cli/Cargo.toml
+          cp /tmp/image-cli/target/release/image bin/
+
+          git clone https://github.com/aunixlarper/squashpkg.git /tmp/squashpkg
+          cargo build --release --manifest-path /tmp/squashpkg/Cargo.toml
+          cp /tmp/squashpkg/target/release/sqpkg bin/
+
+      - name: Build image-root.tar.zst
+        run: |
+          VERSION=$(date +%Y.%m.%d)
+          ./bin/image create Imagefile "$VERSION" .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: ImageLinux Root Tarball (${{ github.run_number }})
+          files: image-root.tar.zst
