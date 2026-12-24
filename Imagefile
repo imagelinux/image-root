@@ -3,6 +3,7 @@ openrc
 eudev
 util-linux
 coreutils
+libgcc
 doas
 bash
 shadow
