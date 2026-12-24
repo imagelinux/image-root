@@ -31,6 +31,12 @@ jobs:
           cargo build --release --manifest-path /tmp/squashpkg/Cargo.toml
           cp /tmp/squashpkg/target/release/sqpkg bin/
 
+      - name: Prepare symlinks
+        run: |
+          mkdir -p overlay/etc/runlevels/default
+          ln -sf /etc/init.d/dhcpcd overlay/etc/runlevels/default/dhcpcd
+
+        
       - name: Build image-root.tar.zst
         run: |
           VERSION=$(date +%Y.%m.%d)
