@@ -1,0 +1,8 @@
+NAME="ImageLinux"
+ID=imagelinux
+ID_LIKE=alpine
+VERSION_ID=v3.25.1
+PRETTY_NAME="ImageLinux v3.25.1 (x86_64)"
+HOME_URL="https://imagelinux.sourceforge.io"
+SUPPORT_URL="https://sourceforge.net/projects/imagelinux/support"
+BUG_REPORT_URL="https://github.com/imagelinux"
