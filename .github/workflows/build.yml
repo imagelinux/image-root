@@ -36,7 +36,7 @@ jobs:
           mkdir -p overlay/etc/runlevels/default
           ln -sf /etc/init.d/dhcpcd overlay/etc/runlevels/default/dhcpcd
           mkdir -p overlay/etc/doas.d
-          echo "permit persist :wheel" > overlay/etc/doas.d/wheel.conf
+          echo "permit persist :wheel" > overlay/etc/doas.conf
 
 
         
